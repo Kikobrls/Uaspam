@@ -17,6 +17,7 @@ return new class extends Migration
             $table->decimal('amount', 10, 2);
             $table->date('payment_date');
             $table->string('type'); // monthly, bonus, etc.
+            $table->string('status')->default('paid');
             $table->timestamps();
         });
     }

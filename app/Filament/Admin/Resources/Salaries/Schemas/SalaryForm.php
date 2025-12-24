@@ -29,6 +29,14 @@ class SalaryForm
                         'allowance' => 'Allowance',
                     ])
                     ->required(),
+                Select::make('status')
+                    ->options([
+                        'pending' => 'Pending',
+                        'paid' => 'Paid',
+                        'cancelled' => 'Cancelled',
+                    ])
+                    ->default('paid')
+                    ->required(),
             ]);
     }
 }
