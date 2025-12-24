@@ -11,6 +11,7 @@ class Salary extends Model
         'amount',
         'payment_date',
         'type',
+        'status',
     ];
 
     public function employee()

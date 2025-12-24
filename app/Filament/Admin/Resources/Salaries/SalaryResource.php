@@ -11,14 +11,13 @@ use App\Models\Salary;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
 class SalaryResource extends Resource
 {
     protected static ?string $model = Salary::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static ?string $navigationIcon = 'heroicon-o-currency-dollar';
 
     public static function form(Schema $schema): Schema
     {
