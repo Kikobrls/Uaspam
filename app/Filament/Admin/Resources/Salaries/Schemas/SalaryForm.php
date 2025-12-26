@@ -15,7 +15,9 @@ class SalaryForm
             ->components([
                 Select::make('employee_id')
                     ->relationship('employee', 'name')
-                    ->required(),
+                    ->required()
+                    ->reactive()
+                    ->afterStateUpdated(fn ($state, callable $set) => $set('amount', \App\Models\Employee::find($state)?->basic_salary ?? 0)),
                 TextInput::make('amount')
                     ->required()
                     ->numeric()
