@@ -6,7 +6,7 @@ use App\Filament\Admin\Resources\Salaries\Pages\CreateSalary;
 use App\Filament\Admin\Resources\Salaries\Pages\EditSalary;
 use App\Filament\Admin\Resources\Salaries\Pages\ListSalaries;
 use App\Filament\Admin\Resources\Salaries\Schemas\SalaryForm;
-use App\Filament\Admin\Resources\Salaries\Tables\SalariesTable;
+use App\Filament\Admin\Resources\Salaries\Tables\SalaryTable;
 use App\Models\Salary;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -18,7 +18,7 @@ class SalaryResource extends Resource
 {
     protected static ?string $model = Salary::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-banknotes';
 
     public static function form(Schema $schema): Schema
     {
@@ -27,7 +27,7 @@ class SalaryResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return SalariesTable::configure($table);
+        return SalaryTable::configure($table);
     }
 
     public static function getRelations(): array

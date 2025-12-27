@@ -6,7 +6,7 @@ use App\Filament\Admin\Resources\Employees\Pages\CreateEmployee;
 use App\Filament\Admin\Resources\Employees\Pages\EditEmployee;
 use App\Filament\Admin\Resources\Employees\Pages\ListEmployees;
 use App\Filament\Admin\Resources\Employees\Schemas\EmployeeForm;
-use App\Filament\Admin\Resources\Employees\Tables\EmployeesTable;
+use App\Filament\Admin\Resources\Employees\Tables\EmployeeTable;
 use App\Models\Employee;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -18,7 +18,7 @@ class EmployeeResource extends Resource
 {
     protected static ?string $model = Employee::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-users';
 
     public static function form(Schema $schema): Schema
     {
@@ -27,7 +27,7 @@ class EmployeeResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return EmployeesTable::configure($table);
+        return EmployeeTable::configure($table);
     }
 
     public static function getRelations(): array
