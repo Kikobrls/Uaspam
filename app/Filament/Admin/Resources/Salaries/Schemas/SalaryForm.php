@@ -2,9 +2,12 @@
 
 namespace App\Filament\Admin\Resources\Salaries\Schemas;
 
+use App\Models\Employee;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Get;
+use Filament\Forms\Set;
 use Filament\Schemas\Schema;
 
 class SalaryForm
@@ -15,20 +18,35 @@ class SalaryForm
             ->components([
                 Select::make('employee_id')
                     ->relationship('employee', 'name')
-                    ->required(),
-                TextInput::make('amount')
+                    ->label('Employee')
+                    ->searchable()
                     ->required()
+                    ->live()
+                    ->afterStateUpdated(function (Get $get, Set $set, ?string $state) {
+                        if (! $state) {
+                            return;
+                        }
+                        $employee = Employee::find($state);
+                        if ($employee) {
+                            $set('amount', $employee->basic_salary);
+                        }
+                    }),
+                TextInput::make('amount')
                     ->numeric()
-                    ->prefix('IDR'),
+                    ->prefix('Rp')
+                    ->required()
+                    ->default(0),
                 DatePicker::make('payment_date')
-                    ->required(),
+                    ->required()
+                    ->default(now()),
                 Select::make('type')
                     ->options([
                         'monthly' => 'Monthly',
                         'bonus' => 'Bonus',
                         'allowance' => 'Allowance',
                     ])
-                    ->required(),
+                    ->required()
+                    ->default('monthly'),
             ]);
     }
 }

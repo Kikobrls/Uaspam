@@ -15,13 +15,19 @@ class EmployeesTable
         return $table
             ->columns([
                 TextColumn::make('name')
-                    ->searchable(),
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('email')
                     ->searchable(),
                 TextColumn::make('department.name')
-                    ->sortable(),
+                    ->label('Department')
+                    ->sortable()
+                    ->searchable(),
                 TextColumn::make('position')
                     ->searchable(),
+                TextColumn::make('basic_salary')
+                    ->money('IDR')
+                    ->sortable(),
                 TextColumn::make('join_date')
                     ->date()
                     ->sortable(),

@@ -11,6 +11,7 @@ class Employee extends Model
         'email',
         'department_id',
         'position',
+        'basic_salary',
         'join_date',
     ];
 
