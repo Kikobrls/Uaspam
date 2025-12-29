@@ -25,6 +25,9 @@ class EmployeesTable
                 TextColumn::make('join_date')
                     ->date()
                     ->sortable(),
+                TextColumn::make('basic_salary')
+                    ->money('IDR')
+                    ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Resources\Employees\Schemas;
 
+use App\Models\Department;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -19,15 +20,22 @@ class EmployeeForm
                 TextInput::make('email')
                     ->email()
                     ->required()
+                    ->unique(ignoreRecord: true)
                     ->maxLength(255),
                 Select::make('department_id')
                     ->relationship('department', 'name')
-                    ->required(),
+                    ->required()
+                    ->searchable()
+                    ->preload(),
                 TextInput::make('position')
                     ->required()
                     ->maxLength(255),
                 DatePicker::make('join_date')
                     ->required(),
+                TextInput::make('basic_salary')
+                    ->numeric()
+                    ->required()
+                    ->prefix('Rp'),
             ]);
     }
 }
