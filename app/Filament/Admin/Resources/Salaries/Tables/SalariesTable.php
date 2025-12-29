@@ -15,17 +15,20 @@ class SalariesTable
         return $table
             ->columns([
                 TextColumn::make('employee.name')
-                    ->sortable()
-                    ->searchable(),
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('amount')
-                    ->numeric()
-                    ->prefix('IDR ')
+                    ->money('IDR')
                     ->sortable(),
                 TextColumn::make('payment_date')
                     ->date()
                     ->sortable(),
                 TextColumn::make('type')
-                    ->searchable(),
+                    ->badge()
+                    ->colors([
+                        'primary',
+                        'success' => 'bonus',
+                    ]),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

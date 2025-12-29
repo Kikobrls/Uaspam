@@ -18,6 +18,7 @@ return new class extends Migration
             $table->foreignId('department_id')->constrained('departments');
             $table->string('position');
             $table->date('join_date');
+            $table->decimal('basic_salary', 10, 2);
             $table->timestamps();
         });
     }
