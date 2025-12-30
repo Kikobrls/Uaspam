@@ -5,6 +5,7 @@ namespace App\Filament\Admin\Resources\Salaries\Schemas;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Set;
 use Filament\Schemas\Schema;
 
 class SalaryForm
@@ -15,7 +16,16 @@ class SalaryForm
             ->components([
                 Select::make('employee_id')
                     ->relationship('employee', 'name')
-                    ->required(),
+                    ->required()
+                    ->live()
+                    ->afterStateUpdated(function ($state, Set $set) {
+                        if ($state) {
+                            $employee = \App\Models\Employee::find($state);
+                            if ($employee) {
+                                $set('amount', $employee->basic_salary);
+                            }
+                        }
+                    }),
                 TextInput::make('amount')
                     ->required()
                     ->numeric()
