@@ -7,13 +7,13 @@ use Filament\Schemas\Schema;
 
 class DepartmentForm
 {
-    public static function configure(Schema $schema): Schema
+    public static function configure(): array
     {
-        return $schema
-            ->components([
-                TextInput::make('name')
-                    ->required()
-                    ->maxLength(255),
-            ]);
+        return [
+            TextInput::make('name')
+                ->required()
+                ->maxLength(255)
+                ->label('Department Name'),
+        ];
     }
 }

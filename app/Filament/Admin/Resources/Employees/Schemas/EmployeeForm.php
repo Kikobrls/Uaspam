@@ -9,25 +9,28 @@ use Filament\Schemas\Schema;
 
 class EmployeeForm
 {
-    public static function configure(Schema $schema): Schema
+    public static function configure(): array
     {
-        return $schema
-            ->components([
-                TextInput::make('name')
-                    ->required()
-                    ->maxLength(255),
-                TextInput::make('email')
-                    ->email()
-                    ->required()
-                    ->maxLength(255),
-                Select::make('department_id')
-                    ->relationship('department', 'name')
-                    ->required(),
-                TextInput::make('position')
-                    ->required()
-                    ->maxLength(255),
-                DatePicker::make('join_date')
-                    ->required(),
-            ]);
+        return [
+            TextInput::make('name')
+                ->required()
+                ->maxLength(255),
+            TextInput::make('email')
+                ->email()
+                ->required()
+                ->maxLength(255),
+            Select::make('department_id')
+                ->relationship('department', 'name')
+                ->required(),
+            TextInput::make('position')
+                ->required()
+                ->maxLength(255),
+            DatePicker::make('join_date')
+                ->required(),
+            TextInput::make('basic_salary')
+                ->required()
+                ->numeric()
+                ->prefix('Rp'),
+        ];
     }
 }
