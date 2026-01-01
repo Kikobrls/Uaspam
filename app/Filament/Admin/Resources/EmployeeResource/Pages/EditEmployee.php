@@ -1,9 +1,8 @@
 <?php
 
-namespace App\Filament\Admin\Resources\Employees\Pages;
+namespace App\Filament\Admin\Resources\EmployeeResource\Pages;
 
-use App\Filament\Admin\Resources\Employees\EmployeeResource;
-use Filament\Actions\DeleteAction;
+use App\Filament\Admin\Resources\EmployeeResource;
 use Filament\Resources\Pages\EditRecord;
 
 class EditEmployee extends EditRecord
@@ -13,7 +12,7 @@ class EditEmployee extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            \Filament\Actions\DeleteAction::make(),
         ];
     }
 }
