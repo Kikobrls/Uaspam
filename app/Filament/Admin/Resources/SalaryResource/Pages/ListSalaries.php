@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Filament\Admin\Resources\Salaries\Pages;
+namespace App\Filament\Admin\Resources\SalaryResource\Pages;
 
-use App\Filament\Admin\Resources\Salaries\SalaryResource;
-use Filament\Actions\CreateAction;
+use App\Filament\Admin\Resources\SalaryResource;
+use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 
 class ListSalaries extends ListRecords
@@ -13,7 +13,7 @@ class ListSalaries extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            Actions\CreateAction::make(),
         ];
     }
 }

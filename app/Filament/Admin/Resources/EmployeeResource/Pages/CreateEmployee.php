@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Filament\Admin\Resources\Employees\Pages;
+namespace App\Filament\Admin\Resources\EmployeeResource\Pages;
 
-use App\Filament\Admin\Resources\Employees\EmployeeResource;
+use App\Filament\Admin\Resources\EmployeeResource;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateEmployee extends CreateRecord
