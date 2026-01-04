@@ -18,8 +18,7 @@ class SalariesTable
                     ->sortable()
                     ->searchable(),
                 TextColumn::make('amount')
-                    ->numeric()
-                    ->prefix('IDR ')
+                    ->money('IDR')
                     ->sortable(),
                 TextColumn::make('payment_date')
                     ->date()
