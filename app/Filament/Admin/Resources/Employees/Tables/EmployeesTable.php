@@ -22,6 +22,9 @@ class EmployeesTable
                     ->sortable(),
                 TextColumn::make('position')
                     ->searchable(),
+                TextColumn::make('basic_salary')
+                    ->money('IDR')
+                    ->sortable(),
                 TextColumn::make('join_date')
                     ->date()
                     ->sortable(),
@@ -37,10 +40,10 @@ class EmployeesTable
             ->filters([
                 //
             ])
-            ->recordActions([
+            ->actions([
                 EditAction::make(),
             ])
-            ->toolbarActions([
+            ->bulkActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                 ]),
