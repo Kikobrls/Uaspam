@@ -18,13 +18,19 @@ class SalariesTable
                     ->sortable()
                     ->searchable(),
                 TextColumn::make('amount')
-                    ->numeric()
-                    ->prefix('IDR ')
+                    ->money('IDR')
                     ->sortable(),
                 TextColumn::make('payment_date')
                     ->date()
                     ->sortable(),
                 TextColumn::make('type')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'monthly' => 'success',
+                        'bonus' => 'info',
+                        'allowance' => 'warning',
+                        default => 'gray',
+                    })
                     ->searchable(),
                 TextColumn::make('created_at')
                     ->dateTime()
@@ -38,10 +44,10 @@ class SalariesTable
             ->filters([
                 //
             ])
-            ->recordActions([
+            ->actions([
                 EditAction::make(),
             ])
-            ->toolbarActions([
+            ->bulkActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                 ]),
