@@ -2,18 +2,27 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Salary extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'employee_id',
         'amount',
-        'payment_date',
+        'date',
         'type',
     ];
 
-    public function employee()
+    protected $casts = [
+        'amount' => 'decimal:2',
+        'date' => 'date',
+    ];
+
+    public function employee(): BelongsTo
     {
         return $this->belongsTo(Employee::class);
     }
