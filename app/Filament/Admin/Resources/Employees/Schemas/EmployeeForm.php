@@ -26,6 +26,10 @@ class EmployeeForm
                 TextInput::make('position')
                     ->required()
                     ->maxLength(255),
+                TextInput::make('basic_salary')
+                    ->required()
+                    ->numeric()
+                    ->prefix('Rp'),
                 DatePicker::make('join_date')
                     ->required(),
             ]);

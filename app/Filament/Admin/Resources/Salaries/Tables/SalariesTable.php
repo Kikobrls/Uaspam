@@ -17,20 +17,33 @@ class SalariesTable
                 TextColumn::make('employee.name')
                     ->sortable()
                     ->searchable(),
-                TextColumn::make('amount')
-                    ->numeric()
-                    ->prefix('IDR ')
-                    ->sortable(),
+                TextColumn::make('type')
+                    ->badge()
+                    ->colors([
+                        'primary' => 'monthly',
+                        'success' => 'bonus',
+                        'warning' => 'thr',
+                    ]),
                 TextColumn::make('payment_date')
                     ->date()
                     ->sortable(),
-                TextColumn::make('type')
-                    ->searchable(),
-                TextColumn::make('created_at')
-                    ->dateTime()
+                TextColumn::make('basic_salary')
+                    ->money('IDR')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
+                TextColumn::make('allowances')
+                    ->money('IDR')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('deductions')
+                    ->money('IDR')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('total')
+                    ->money('IDR')
+                    ->sortable()
+                    ->label('Net Salary'),
+                TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
