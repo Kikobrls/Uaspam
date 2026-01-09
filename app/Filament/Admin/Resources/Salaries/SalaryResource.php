@@ -10,7 +10,7 @@ use App\Filament\Admin\Resources\Salaries\Tables\SalariesTable;
 use App\Models\Salary;
 use BackedEnum;
 use Filament\Resources\Resource;
-use Filament\Schemas\Schema;
+use Filament\Forms\Form;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
@@ -20,9 +20,9 @@ class SalaryResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    public static function form(Schema $schema): Schema
+    public static function form(Form $form): Form
     {
-        return SalaryForm::configure($schema);
+        return SalaryForm::configure($form);
     }
 
     public static function table(Table $table): Table

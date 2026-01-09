@@ -17,20 +17,37 @@ class SalariesTable
                 TextColumn::make('employee.name')
                     ->sortable()
                     ->searchable(),
-                TextColumn::make('amount')
+                TextColumn::make('basic_salary')
                     ->numeric()
-                    ->prefix('IDR ')
+                    ->money('IDR')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('allowances')
+                    ->numeric()
+                    ->money('IDR')
                     ->sortable(),
+                TextColumn::make('deductions')
+                    ->numeric()
+                    ->money('IDR')
+                    ->sortable(),
+                TextColumn::make('total')
+                    ->numeric()
+                    ->money('IDR')
+                    ->sortable()
+                    ->weight('bold'),
                 TextColumn::make('payment_date')
                     ->date()
                     ->sortable(),
                 TextColumn::make('type')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'monthly' => 'success',
+                        'bonus' => 'warning',
+                        'allowance' => 'info',
+                        default => 'gray',
+                    })
                     ->searchable(),
                 TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
