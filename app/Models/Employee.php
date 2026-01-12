@@ -12,6 +12,7 @@ class Employee extends Model
         'department_id',
         'position',
         'join_date',
+        'basic_salary',
     ];
 
     public function department()

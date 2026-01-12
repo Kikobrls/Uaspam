@@ -1,0 +1,18 @@
+{
+    "Department": "Department",
+    "Employee": "Employee",
+    "Salary": "Salary",
+    "Name": "Name",
+    "Email": "Email",
+    "Position": "Position",
+    "Join Date": "Join Date",
+    "Basic Salary": "Basic Salary",
+    "Allowances": "Allowances",
+    "Deductions": "Deductions",
+    "Total": "Total",
+    "Payment Date": "Payment Date",
+    "Type": "Type",
+    "Monthly": "Monthly",
+    "Bonus": "Bonus",
+    "Allowance": "Allowance"
+}

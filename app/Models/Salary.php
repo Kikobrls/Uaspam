@@ -8,7 +8,10 @@ class Salary extends Model
 {
     protected $fillable = [
         'employee_id',
-        'amount',
+        'basic_salary',
+        'allowances',
+        'deductions',
+        'total',
         'payment_date',
         'type',
     ];
