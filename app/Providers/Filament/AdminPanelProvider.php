@@ -18,6 +18,7 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use CraftForge\FilamentLanguageSwitcher\FilamentLanguageSwitcherPlugin;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -25,6 +26,13 @@ class AdminPanelProvider extends PanelProvider
     {
         return $panel
             ->default()
+            ->plugins([
+                FilamentLanguageSwitcherPlugin::make()
+                    ->locales([
+                        ['code' => 'id', 'name' => 'Indonesia', 'flag' => 'id'],
+                        ['code' => 'en', 'name' => 'English', 'flag' => 'gb'],
+                    ]),
+            ])
             ->id('admin')
             ->path('admin')
             ->colors([
