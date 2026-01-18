@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Resources\Departments\Schemas;
 
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
@@ -14,6 +15,8 @@ class DepartmentForm
                 TextInput::make('name')
                     ->required()
                     ->maxLength(255),
+                Textarea::make('description')
+                    ->columnSpanFull(),
             ]);
     }
 }
