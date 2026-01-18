@@ -17,14 +17,27 @@ class SalariesTable
                 TextColumn::make('employee.name')
                     ->sortable()
                     ->searchable(),
-                TextColumn::make('amount')
-                    ->numeric()
-                    ->prefix('IDR ')
+                TextColumn::make('basic_salary')
+                    ->money('IDR')
+                    ->sortable(),
+                TextColumn::make('allowances')
+                    ->money('IDR'),
+                TextColumn::make('deductions')
+                    ->money('IDR'),
+                TextColumn::make('total')
+                    ->money('IDR')
+                    ->weight('bold')
                     ->sortable(),
                 TextColumn::make('payment_date')
                     ->date()
                     ->sortable(),
                 TextColumn::make('type')
+                    ->badge()
+                    ->colors([
+                        'info' => 'monthly',
+                        'success' => 'bonus',
+                        'warning' => 'allowance',
+                    ])
                     ->searchable(),
                 TextColumn::make('created_at')
                     ->dateTime()
