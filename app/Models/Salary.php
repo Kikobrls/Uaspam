@@ -8,9 +8,20 @@ class Salary extends Model
 {
     protected $fillable = [
         'employee_id',
-        'amount',
         'payment_date',
         'type',
+        'basic_salary',
+        'allowances',
+        'deductions',
+        'total',
+    ];
+
+    protected $casts = [
+        'payment_date' => 'date',
+        'basic_salary' => 'decimal:2',
+        'allowances' => 'decimal:2',
+        'deductions' => 'decimal:2',
+        'total' => 'decimal:2',
     ];
 
     public function employee()
