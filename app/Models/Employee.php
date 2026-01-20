@@ -3,23 +3,30 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Employee extends Model
 {
     protected $fillable = [
+        'department_id',
         'name',
         'email',
-        'department_id',
-        'position',
-        'join_date',
+        'basic_salary',
+        'joined_at',
     ];
 
-    public function department()
+    protected $casts = [
+        'joined_at' => 'date',
+        'basic_salary' => 'decimal:2',
+    ];
+
+    public function department(): BelongsTo
     {
         return $this->belongsTo(Department::class);
     }
 
-    public function salaries()
+    public function salaries(): HasMany
     {
         return $this->hasMany(Salary::class);
     }
