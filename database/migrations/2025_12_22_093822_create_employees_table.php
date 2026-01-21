@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
-            $table->foreignId('department_id')->constrained('departments');
-            $table->string('position');
-            $table->date('join_date');
+            $table->foreignId('department_id')->constrained('departments')->cascadeOnDelete();
+            $table->date('joined_at');
+            $table->decimal('basic_salary', 15, 2);
             $table->timestamps();
         });
     }
