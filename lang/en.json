@@ -1,0 +1,19 @@
+{
+    "Departemen": "Department",
+    "Karyawan": "Employee",
+    "Penggajian": "Payroll",
+    "Nama": "Name",
+    "Deskripsi": "Description",
+    "Email": "Email",
+    "Tanggal Bergabung": "Join Date",
+    "Gaji Pokok": "Basic Salary",
+    "Periode Mulai": "Start Period",
+    "Periode Selesai": "End Period",
+    "Tunjangan": "Allowances",
+    "Potongan": "Deductions",
+    "Total": "Total",
+    "Status": "Status",
+    "Total Gaji": "Total Salary",
+    "Dibuat Pada": "Created At",
+    "Diperbarui Pada": "Updated At"
+}

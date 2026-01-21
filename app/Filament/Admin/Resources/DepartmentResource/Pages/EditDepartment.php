@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Filament\Admin\Resources\Departments\Pages;
+namespace App\Filament\Admin\Resources\DepartmentResource\Pages;
 
-use App\Filament\Admin\Resources\Departments\DepartmentResource;
-use Filament\Actions\DeleteAction;
+use App\Filament\Admin\Resources\DepartmentResource;
+use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
 
 class EditDepartment extends EditRecord
@@ -13,7 +13,7 @@ class EditDepartment extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            Actions\DeleteAction::make(),
         ];
     }
 }
