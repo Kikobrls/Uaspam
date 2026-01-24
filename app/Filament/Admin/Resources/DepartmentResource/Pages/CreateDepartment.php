@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Filament\Admin\Resources\Departments\Pages;
+namespace App\Filament\Admin\Resources\DepartmentResource\Pages;
 
-use App\Filament\Admin\Resources\Departments\DepartmentResource;
+use App\Filament\Admin\Resources\DepartmentResource;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateDepartment extends CreateRecord

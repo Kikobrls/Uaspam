@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Filament\Admin\Resources\Departments\Pages;
+namespace App\Filament\Admin\Resources\DepartmentResource\Pages;
 
-use App\Filament\Admin\Resources\Departments\DepartmentResource;
-use Filament\Actions\CreateAction;
+use App\Filament\Admin\Resources\DepartmentResource;
+use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 
 class ListDepartments extends ListRecords
@@ -13,7 +13,7 @@ class ListDepartments extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            Actions\CreateAction::make(),
         ];
     }
 }

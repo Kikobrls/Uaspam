@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Filament\Admin\Resources\Salaries\Pages;
+namespace App\Filament\Admin\Resources\SalaryResource\Pages;
 
-use App\Filament\Admin\Resources\Salaries\SalaryResource;
+use App\Filament\Admin\Resources\SalaryResource;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateSalary extends CreateRecord
