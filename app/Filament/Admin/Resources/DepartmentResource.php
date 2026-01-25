@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Filament\Admin\Resources\Departments;
+namespace App\Filament\Admin\Resources;
 
-use App\Filament\Admin\Resources\Departments\Pages\CreateDepartment;
-use App\Filament\Admin\Resources\Departments\Pages\EditDepartment;
-use App\Filament\Admin\Resources\Departments\Pages\ListDepartments;
-use App\Filament\Admin\Resources\Departments\Schemas\DepartmentForm;
-use App\Filament\Admin\Resources\Departments\Tables\DepartmentsTable;
+use App\Filament\Admin\Resources\DepartmentResource\Pages\CreateDepartment;
+use App\Filament\Admin\Resources\DepartmentResource\Pages\EditDepartment;
+use App\Filament\Admin\Resources\DepartmentResource\Pages\ListDepartments;
+use App\Filament\Admin\Resources\DepartmentResource\Schemas\DepartmentForm;
+use App\Filament\Admin\Resources\DepartmentResource\Tables\DepartmentsTable;
 use App\Models\Department;
 use BackedEnum;
 use Filament\Resources\Resource;

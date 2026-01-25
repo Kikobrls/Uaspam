@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\Admin\Resources\Departments\Schemas;
+namespace App\Filament\Admin\Resources\DepartmentResource\Schemas;
 
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;

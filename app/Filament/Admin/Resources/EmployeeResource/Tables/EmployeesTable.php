@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\Admin\Resources\Employees\Tables;
+namespace App\Filament\Admin\Resources\EmployeeResource\Tables;
 
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -22,6 +22,9 @@ class EmployeesTable
                     ->sortable(),
                 TextColumn::make('position')
                     ->searchable(),
+                TextColumn::make('basic_salary')
+                    ->money('IDR')
+                    ->sortable(),
                 TextColumn::make('join_date')
                     ->date()
                     ->sortable(),
