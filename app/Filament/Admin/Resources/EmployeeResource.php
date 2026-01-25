@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Filament\Admin\Resources\Employees;
+namespace App\Filament\Admin\Resources;
 
-use App\Filament\Admin\Resources\Employees\Pages\CreateEmployee;
-use App\Filament\Admin\Resources\Employees\Pages\EditEmployee;
-use App\Filament\Admin\Resources\Employees\Pages\ListEmployees;
-use App\Filament\Admin\Resources\Employees\Schemas\EmployeeForm;
-use App\Filament\Admin\Resources\Employees\Tables\EmployeesTable;
+use App\Filament\Admin\Resources\EmployeeResource\Pages\CreateEmployee;
+use App\Filament\Admin\Resources\EmployeeResource\Pages\EditEmployee;
+use App\Filament\Admin\Resources\EmployeeResource\Pages\ListEmployees;
+use App\Filament\Admin\Resources\EmployeeResource\Schemas\EmployeeForm;
+use App\Filament\Admin\Resources\EmployeeResource\Tables\EmployeesTable;
 use App\Models\Employee;
 use BackedEnum;
 use Filament\Resources\Resource;

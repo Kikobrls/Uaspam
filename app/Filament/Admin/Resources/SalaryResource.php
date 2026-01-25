@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Filament\Admin\Resources\Salaries;
+namespace App\Filament\Admin\Resources;
 
-use App\Filament\Admin\Resources\Salaries\Pages\CreateSalary;
-use App\Filament\Admin\Resources\Salaries\Pages\EditSalary;
-use App\Filament\Admin\Resources\Salaries\Pages\ListSalaries;
-use App\Filament\Admin\Resources\Salaries\Schemas\SalaryForm;
-use App\Filament\Admin\Resources\Salaries\Tables\SalariesTable;
+use App\Filament\Admin\Resources\SalaryResource\Pages\CreateSalary;
+use App\Filament\Admin\Resources\SalaryResource\Pages\EditSalary;
+use App\Filament\Admin\Resources\SalaryResource\Pages\ListSalaries;
+use App\Filament\Admin\Resources\SalaryResource\Schemas\SalaryForm;
+use App\Filament\Admin\Resources\SalaryResource\Tables\SalariesTable;
 use App\Models\Salary;
 use BackedEnum;
 use Filament\Resources\Resource;

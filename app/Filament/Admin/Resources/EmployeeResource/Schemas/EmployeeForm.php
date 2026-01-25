@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\Admin\Resources\Employees\Schemas;
+namespace App\Filament\Admin\Resources\EmployeeResource\Schemas;
 
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
@@ -26,6 +26,10 @@ class EmployeeForm
                 TextInput::make('position')
                     ->required()
                     ->maxLength(255),
+                TextInput::make('basic_salary')
+                    ->required()
+                    ->numeric()
+                    ->prefix('IDR'),
                 DatePicker::make('join_date')
                     ->required(),
             ]);

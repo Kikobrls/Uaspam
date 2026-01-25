@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Filament\Admin\Resources\Salaries\Tables;
+namespace App\Filament\Admin\Resources\DepartmentResource\Tables;
 
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -8,23 +8,13 @@ use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
-class SalariesTable
+class DepartmentsTable
 {
     public static function configure(Table $table): Table
     {
         return $table
             ->columns([
-                TextColumn::make('employee.name')
-                    ->sortable()
-                    ->searchable(),
-                TextColumn::make('amount')
-                    ->numeric()
-                    ->prefix('IDR ')
-                    ->sortable(),
-                TextColumn::make('payment_date')
-                    ->date()
-                    ->sortable(),
-                TextColumn::make('type')
+                TextColumn::make('name')
                     ->searchable(),
                 TextColumn::make('created_at')
                     ->dateTime()
