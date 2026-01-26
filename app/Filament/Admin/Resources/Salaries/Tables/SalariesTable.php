@@ -2,9 +2,9 @@
 
 namespace App\Filament\Admin\Resources\Salaries\Tables;
 
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
+use Filament\Tables\Actions\BulkActionGroup;
+use Filament\Tables\Actions\DeleteBulkAction;
+use Filament\Tables\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -15,17 +15,30 @@ class SalariesTable
         return $table
             ->columns([
                 TextColumn::make('employee.name')
+                    ->label(__('Karyawan'))
                     ->sortable()
                     ->searchable(),
-                TextColumn::make('amount')
-                    ->numeric()
-                    ->prefix('IDR ')
-                    ->sortable(),
-                TextColumn::make('payment_date')
+                TextColumn::make('period_start')
+                    ->label(__('Periode Mulai'))
                     ->date()
                     ->sortable(),
-                TextColumn::make('type')
-                    ->searchable(),
+                TextColumn::make('period_end')
+                    ->label(__('Periode Selesai'))
+                    ->date()
+                    ->sortable(),
+                TextColumn::make('total')
+                    ->label(__('Total Gaji'))
+                    ->money('IDR')
+                    ->sortable(),
+                TextColumn::make('status')
+                    ->label(__('Status'))
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'pending' => 'gray',
+                        'paid' => 'success',
+                        'cancelled' => 'danger',
+                    })
+                    ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -38,10 +51,10 @@ class SalariesTable
             ->filters([
                 //
             ])
-            ->recordActions([
+            ->actions([
                 EditAction::make(),
             ])
-            ->toolbarActions([
+            ->bulkActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                 ]),
