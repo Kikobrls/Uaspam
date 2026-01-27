@@ -15,25 +15,25 @@ class SalariesTable
         return $table
             ->columns([
                 TextColumn::make('employee.name')
-                    ->sortable()
+                    ->label('Karyawan')
                     ->searchable(),
-                TextColumn::make('amount')
-                    ->numeric()
-                    ->prefix('IDR ')
-                    ->sortable(),
-                TextColumn::make('payment_date')
+                TextColumn::make('period_start')
+                    ->label('Periode')
                     ->date()
-                    ->sortable(),
-                TextColumn::make('type')
-                    ->searchable(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->description(fn ($record) => $record->period_end ? 's/d ' . $record->period_end->format('d M Y') : ''),
+                TextColumn::make('total')
+                    ->label('Total Gaji')
+                    ->money('IDR'),
+                TextColumn::make('status')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'paid' => 'success',
+                        'pending' => 'warning',
+                        default => 'gray',
+                    }),
+                TextColumn::make('payment_date')
+                    ->label('Tanggal Bayar')
+                    ->date(),
             ])
             ->filters([
                 //

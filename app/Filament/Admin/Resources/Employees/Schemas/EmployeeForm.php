@@ -14,6 +14,7 @@ class EmployeeForm
         return $schema
             ->components([
                 TextInput::make('name')
+                    ->label('Nama Lengkap')
                     ->required()
                     ->maxLength(255),
                 TextInput::make('email')
@@ -21,12 +22,20 @@ class EmployeeForm
                     ->required()
                     ->maxLength(255),
                 Select::make('department_id')
+                    ->label('Departemen')
                     ->relationship('department', 'name')
                     ->required(),
                 TextInput::make('position')
+                    ->label('Jabatan')
                     ->required()
                     ->maxLength(255),
+                TextInput::make('basic_salary')
+                    ->label('Gaji Pokok')
+                    ->required()
+                    ->numeric()
+                    ->prefix('IDR'),
                 DatePicker::make('join_date')
+                    ->label('Tanggal Bergabung')
                     ->required(),
             ]);
     }
