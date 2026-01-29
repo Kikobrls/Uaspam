@@ -1,0 +1,15 @@
+{
+    "Department": "Departemen",
+    "Employee": "Karyawan",
+    "Salary": "Penggajian",
+    "Name": "Nama",
+    "Email": "Email",
+    "Position": "Jabatan",
+    "Join Date": "Tanggal Bergabung",
+    "Basic Salary": "Gaji Pokok",
+    "Allowances": "Tunjangan",
+    "Deductions": "Potongan",
+    "Total": "Total",
+    "Payment Date": "Tanggal Pembayaran",
+    "Status": "Status"
+}

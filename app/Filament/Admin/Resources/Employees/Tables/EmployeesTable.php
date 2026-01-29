@@ -15,15 +15,24 @@ class EmployeesTable
         return $table
             ->columns([
                 TextColumn::make('name')
+                    ->label('Nama')
                     ->searchable(),
                 TextColumn::make('email')
+                    ->label('Email')
                     ->searchable(),
                 TextColumn::make('department.name')
+                    ->label('Departemen')
                     ->sortable(),
                 TextColumn::make('position')
+                    ->label('Jabatan')
                     ->searchable(),
                 TextColumn::make('join_date')
+                    ->label('Tanggal Bergabung')
                     ->date()
+                    ->sortable(),
+                TextColumn::make('basic_salary')
+                    ->label('Gaji Pokok')
+                    ->money('IDR')
                     ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()
