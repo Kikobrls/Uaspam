@@ -13,6 +13,7 @@ class DepartmentForm
             ->components([
                 TextInput::make('name')
                     ->required()
+                    ->label('Nama Departemen')
                     ->maxLength(255),
             ]);
     }

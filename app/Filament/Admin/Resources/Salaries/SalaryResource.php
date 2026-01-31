@@ -18,7 +18,10 @@ class SalaryResource extends Resource
 {
     protected static ?string $model = Salary::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static ?string $navigationLabel = 'Penggajian';
+    protected static ?string $modelLabel = 'Penggajian';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCurrencyDollar;
 
     public static function form(Schema $schema): Schema
     {
