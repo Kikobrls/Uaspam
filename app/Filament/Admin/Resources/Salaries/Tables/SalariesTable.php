@@ -15,17 +15,35 @@ class SalariesTable
         return $table
             ->columns([
                 TextColumn::make('employee.name')
+                    ->label('Karyawan')
                     ->sortable()
                     ->searchable(),
-                TextColumn::make('amount')
-                    ->numeric()
-                    ->prefix('IDR ')
+                TextColumn::make('basic_salary')
+                    ->label('Gaji Pokok')
+                    ->money('IDR')
+                    ->sortable(),
+                TextColumn::make('allowances')
+                    ->label('Tunjangan')
+                    ->money('IDR'),
+                TextColumn::make('deductions')
+                    ->label('Potongan')
+                    ->money('IDR'),
+                TextColumn::make('total')
+                    ->label('Total')
+                    ->money('IDR')
                     ->sortable(),
                 TextColumn::make('payment_date')
+                    ->label('Tanggal')
                     ->date()
                     ->sortable(),
-                TextColumn::make('type')
-                    ->searchable(),
+                TextColumn::make('status')
+                    ->label('Status')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'pending' => 'warning',
+                        'paid' => 'success',
+                        default => 'gray',
+                    }),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
