@@ -12,6 +12,12 @@ class Employee extends Model
         'department_id',
         'position',
         'join_date',
+        'basic_salary',
+    ];
+
+    protected $casts = [
+        'join_date' => 'date',
+        'basic_salary' => 'decimal:2',
     ];
 
     public function department()
