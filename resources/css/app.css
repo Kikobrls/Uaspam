@@ -1,4 +1,8 @@
-@import 'tailwindcss';
+@import '../../vendor/filament/filament/resources/css/theme.css';
+@source '../../vendor/bezhansalleh/filament-language-switch/resources/views/**/*.blade.php';
+
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
