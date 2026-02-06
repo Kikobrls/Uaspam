@@ -28,6 +28,10 @@ class EmployeeForm
                     ->maxLength(255),
                 DatePicker::make('join_date')
                     ->required(),
+                TextInput::make('basic_salary')
+                    ->required()
+                    ->numeric()
+                    ->prefix('IDR'),
             ]);
     }
 }
