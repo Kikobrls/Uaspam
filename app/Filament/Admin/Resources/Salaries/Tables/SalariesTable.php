@@ -2,9 +2,12 @@
 
 namespace App\Filament\Admin\Resources\Salaries\Tables;
 
+use App\Models\Salary;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -17,14 +20,33 @@ class SalariesTable
                 TextColumn::make('employee.name')
                     ->sortable()
                     ->searchable(),
-                TextColumn::make('amount')
+                TextColumn::make('basic_salary')
                     ->numeric()
                     ->prefix('IDR ')
                     ->sortable(),
+                TextColumn::make('allowances')
+                    ->numeric()
+                    ->prefix('IDR ')
+                    ->sortable(),
+                TextColumn::make('deductions')
+                    ->numeric()
+                    ->prefix('IDR ')
+                    ->sortable(),
+                TextColumn::make('total')
+                    ->numeric()
+                    ->prefix('IDR ')
+                    ->sortable()
+                    ->weight('bold'),
                 TextColumn::make('payment_date')
                     ->date()
                     ->sortable(),
-                TextColumn::make('type')
+                TextColumn::make('status')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'pending' => 'warning',
+                        'paid' => 'success',
+                        'cancelled' => 'danger',
+                    })
                     ->searchable(),
                 TextColumn::make('created_at')
                     ->dateTime()
@@ -40,6 +62,10 @@ class SalariesTable
             ])
             ->recordActions([
                 EditAction::make(),
+                Action::make('payslip')
+                    ->icon(Heroicon::OutlinedDocumentText)
+                    ->url(fn (Salary $record) => route('salaries.payslip', $record))
+                    ->openUrlInNewTab(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
